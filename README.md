@@ -1,6 +1,18 @@
 <h2 align="center"> StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models </h2>
 
+<div align="center">
+
+### 🤗 Model Links
+
+[![StepORLM](https://img.shields.io/badge/StepORLM-%F0%9F%A4%97%20HuggingFace-blue)](https://huggingface.co/Anon-2026/StepORLM)
+[![StepORLM-GenPRM](https://img.shields.io/badge/StepORLM--GenPRM-%F0%9F%A4%97%20HuggingFace-green)](https://huggingface.co/Anon-2026/StepORLM-GenPRM)
+
+</div>
+
+
 The official implementation repository of the paper "StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models".
+
+
 
 ## 🔥 Key Performance Metrics
 

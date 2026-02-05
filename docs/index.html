@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models">
+  <meta name="description" content="StepORLM introduces a self-evolving framework with generative process supervision for OR language models. The 8B model reaches 81.4% average Pass@1 and 85.6% with GenPRM across six benchmarks.">
+  <meta name="keywords" content="operations research, language models, generative process supervision, self-evolving, optimization, W-DPO">
+  <meta name="author" content="Chenyu Zhou">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StepORLM Research">
+  <meta property="og:title" content="StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models">
+  <meta property="og:description" content="StepORLM introduces a self-evolving framework with generative process supervision for OR language models. 8B model: 81.4% avg Pass@1, 85.6% with GenPRM.">
+  <meta property="og:url" content="https://steporlm.github.io">
+  <meta property="og:image" content="https://steporlm.github.io/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="StepORLM Research Preview">
+  <meta property="article:published_time" content="2026-02-05T00:00:00.000Z">
+  <meta property="article:author" content="Chenyu Zhou">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Operations Research">
+  <meta property="article:tag" content="Generative Process Supervision">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@steporlm">
+  <meta name="twitter:creator" content="@steporlm">
+  <meta name="twitter:title" content="StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models">
+  <meta name="twitter:description" content="Self-evolving OR language models with generative process supervision. 8B model: 81.4% avg Pass@1, 85.6% with GenPRM.">
+  <meta name="twitter:image" content="https://steporlm.github.io/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="StepORLM Research Preview">
+
+  <meta name="citation_title" content="StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models">
+  <meta name="citation_author" content="Chenyu Zhou">
+  <meta name="citation_author" content="Tianyi Xu">
+  <meta name="citation_author" content="Jianghao Lin">
+  <meta name="citation_author" content="Dongdong Ge">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2509.22558.pdf">
+
+  <meta name="theme-color" content="#0ea5a8">
+  <meta name="msapplication-TileColor" content="#0ea5a8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>StepORLM | ICLR 2026</title>
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="apple-touch-icon" href="static/images/favicon.svg">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models",
+    "description": "StepORLM introduces a self-evolving framework with generative process supervision for OR language models, reaching 81.4% average Pass@1 and 85.6% with GenPRM across six benchmarks.",
+    "author": [
+      {"@type": "Person", "name": "Chenyu Zhou", "affiliation": {"@type": "Organization", "name": "Institute of Intelligent Computing, Shanghai Jiao Tong University (SJTU IIC)"}},
+      {"@type": "Person", "name": "Tianyi Xu", "affiliation": {"@type": "Organization", "name": "Institute of Intelligent Computing, Shanghai Jiao Tong University (SJTU IIC)"}},
+      {"@type": "Person", "name": "Jianghao Lin", "affiliation": {"@type": "Organization", "name": "Institute of Intelligent Computing, Shanghai Jiao Tong University (SJTU IIC)"}},
+      {"@type": "Person", "name": "Dongdong Ge", "affiliation": {"@type": "Organization", "name": "Institute of Intelligent Computing, Shanghai Jiao Tong University (SJTU IIC)"}}
+    ],
+    "datePublished": "2026",
+    "publisher": {"@type": "Organization", "name": "ICLR"},
+    "url": "https://steporlm.github.io",
+    "image": "https://steporlm.github.io/static/images/social_preview.png",
+    "keywords": ["operations research", "language models", "process supervision", "self-evolving", "optimization"],
+    "abstract": "StepORLM introduces a self-evolving framework with generative process supervision for Operations Research Language Models. The framework uses a co-evolutionary loop that refines a policy model and a GenPRM, achieving state-of-the-art performance across six OR benchmarks.",
+    "citation": "Zhou et al. StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models. ICLR 2026.",
+    "isAccessibleForFree": true,
+    "mainEntity": {"@type": "WebPage", "@id": "https://steporlm.github.io"}
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "StepORLM Research",
+    "url": "https://steporlm.github.io",
+    "logo": "https://steporlm.github.io/static/images/favicon.ico",
+    "sameAs": [
+      "https://github.com/steporlm/StepORLM",
+      "https://huggingface.co/Chenyu-Zhou/StepORLM-Qwen3-8B",
+      "https://huggingface.co/Chenyu-Zhou/StepORLM-GenPRM-Qwen3-8B"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works about <span class="llm4or-accent">LLM4OR</span>
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <a href="https://pubsonline.informs.org/doi/10.1287/opre.2024.1233" class="work-item" target="_blank" rel="noopener">
+          <div class="work-info">
+            <h5>ORLM: A Customizable Framework in Training Large Models for Automated Optimization Modeling</h5>
+            <p>Operations Research practice-focused framework for LLM optimization modeling.</p>
+            <span class="work-venue">Operations Research</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://neurips.cc/virtual/2025/loc/san-diego/poster/119660" class="work-item" target="_blank" rel="noopener">
+          <div class="work-info">
+            <h5>Solver-Informed RL: Grounding Large Language Models for Authentic Optimization Modeling</h5>
+            <p>NeurIPS 2025 poster on solver-informed RL for grounded optimization modeling.</p>
+            <span class="work-venue">NeurIPS 2025</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero-splash">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="badge">ICLR 2026</div>
+            <h1 class="hero-title"><span class="hero-title-step">Step</span><span class="hero-title-orm">ORLM</span></h1>
+            <p class="tagline">A self-evolving framework with generative process supervision for operations research language models.</p>
+            <div class="author-list"><a href="https://0xzhouchenyu.github.io/" target="_blank" rel="noopener">Chenyu Zhou</a> · Tianyi Xu · Jianghao Lin<span class="corresponding-mark">†</span> · Dongdong Ge</div>
+            <div class="affiliation"><a href="https://iic.sjtu.edu.cn/" target="_blank" rel="noopener">SJTU IIC</a> · Institute of Intelligent Computing, Shanghai Jiao Tong University</div>
+            <div class="corresponding-note">† Corresponding author: Jianghao Lin</div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://arxiv.org/abs/2509.22558" target="_blank" rel="noopener">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                arXiv
+              </a>
+              <a class="btn btn-ghost" href="https://openreview.net/forum?id=ZrgxU8WMmG" target="_blank" rel="noopener">
+                <span class="icon"><i class="fas fa-clipboard-check"></i></span>
+                OpenReview
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/0xzhouchenyu/StepORLM" target="_blank" rel="noopener">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                Code
+              </a>
+              <a class="btn btn-ghost" href="https://huggingface.co/Chenyu-Zhou/StepORLM-Qwen3-8B" target="_blank" rel="noopener">
+                <span class="icon"><img class="btn-icon" src="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg" alt="Hugging Face"></span>
+                StepORLM Model
+              </a>
+              <a class="btn btn-ghost" href="https://huggingface.co/Chenyu-Zhou/StepORLM-GenPRM-Qwen3-8B" target="_blank" rel="noopener">
+                <span class="icon"><img class="btn-icon" src="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg" alt="Hugging Face"></span>
+                GenPRM Model
+              </a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <div class="media-card small">
+              <img src="static/images/self_evolving_training.png" alt="Co-evolutionary loop of StepORLM">
+              <p>Co-evolutionary loop: policy + GenPRM improve each other.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Abstract</h2>
+          <p class="section-subtitle">From myopic supervision to holistic, solver-grounded process evaluation.</p>
+        </div>
+        <div class="content-block">
+          <p>
+            Large Language Models have shown promise for Operations Research (OR), yet outcome reward struggles with credit assignment and
+            discriminative step-wise supervision is often myopic. We introduce <strong>StepORLM</strong>, a self-evolving framework with
+            generative process supervision. A policy model and a Generative Process Reward Model (GenPRM) co-evolve in a dual-feedback loop:
+            solver-based outcome verification and holistic trajectory-level critique.
+          </p>
+          <p>
+            This combined signal aligns the policy via Weighted DPO and simultaneously refines GenPRM. The resulting 8B StepORLM achieves
+            state-of-the-art performance across six OR benchmarks and the co-evolved GenPRM generalizes as a universal verifier, lifting
+            inference scaling for both StepORLM and other OR LMs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section highlight-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Why It Pops</h2>
+          <p class="section-subtitle">Four signature ideas that make StepORLM stand out.</p>
+        </div>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>Generative Process Supervision</h3>
+            <p>GenPRM evaluates entire trajectories, capturing long-range dependencies that step-wise PRMs miss.</p>
+          </div>
+          <div class="info-card">
+            <h3>Dual-Feedback Loop</h3>
+            <p>Solver-verified outcomes plus holistic process critique drive stable, grounded improvements.</p>
+          </div>
+          <div class="info-card">
+            <h3>Self-Evolution</h3>
+            <p>Policy and GenPRM co-evolve across iterations, steadily lifting performance on hard OR tasks.</p>
+          </div>
+          <div class="info-card">
+            <h3>Universal Verifier</h3>
+            <p>GenPRM boosts ORLM by +10.0 avg Pass@1, proving strong cross-model generalization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Framework at a Glance</h2>
+          <p class="section-subtitle">Two stages. One co-evolutionary loop.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker">1</div>
+            <div class="timeline-content">
+              <h3>Warm-Up SFT</h3>
+              <p>50K solver-verified OR problems with step-level reasoning train the initial policy. Data is synthesized and validated via external solvers.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker">2</div>
+            <div class="timeline-content">
+              <h3>Iterative Co-Evolution</h3>
+            </div>
+          </div>
+        </div>
+        <div class="figure-grid">
+          <div class="figure-card">
+            <img src="static/images/credit_myopia.png" alt="Credit assignment vs myopia in OR supervision">
+            <p>Why outcome-only and step-wise supervision fail on long-horizon OR reasoning.</p>
+          </div>
+          <div class="figure-card">
+            <img src="static/images/self_evolving_process.png" alt="Self-evolving process overview">
+            <p>The self-evolving loop strengthens policy reasoning and GenPRM critiques.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section" id="case-study">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Case Study: TSP Alignment Failure</h2>
+          <p class="section-subtitle">A concrete ComplexLP example where a constraint error does not change the optimal value.</p>
+        </div>
+        <div class="figure-grid">
+          <div class="figure-card">
+            <img src="static/images/case_guide_tour.png" alt="ComplexLP Problem 74 tour guide TSP visualization">
+            <p>ComplexLP Problem 74: bus tour across five cities (simplified visualization).</p>
+          </div>
+          <div class="content-block">
+            <p>
+              This example highlights the alignment gap between outcome-only supervision and process-correct modeling. Even when the
+              solver returns the correct optimal objective, a subtle constraint mistake can survive because it does not change the final
+              value for this instance.
+            </p>
+            <p>
+              StepORLM’s generative process supervision explicitly critiques the full reasoning trajectory, allowing the model to
+              identify structural modeling errors that outcome rewards alone would miss. This is the motivation for holistic, trajectory-level
+              verification in OR tasks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Main Results</h2>
+          <p class="section-subtitle">Pass@1 accuracy (%) across six OR benchmarks. All agentic baselines use GPT-4o as backbone.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table is-striped is-fullwidth result-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Params</th>
+                <th>NL4OPT</th>
+                <th>MAMO<br>EasyLP</th>
+                <th>MAMO<br>ComplexLP</th>
+                <th>NLP4LP</th>
+                <th>CompOR</th>
+                <th>IndOR</th>
+                <th>ReSocratic</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="10"><strong>Zero-shot LLMs</strong></td></tr>
+              <tr>
+                <td>OpenAI o3</td>
+                <td>Closed</td>
+                <td>78.4</td>
+                <td>93.9</td>
+                <td><strong>63.1</strong></td>
+                <td><ins>93.8</ins></td>
+                <td><strong>72.2</strong></td>
+                <td><ins>76.2</ins></td>
+                <td>84.4</td>
+                <td><strong>80.3</strong></td>
+              </tr>
+              <tr>
+                <td>Gemini-2.5-Pro</td>
+                <td>Closed</td>
+                <td><strong>82.6</strong></td>
+                <td>87.9</td>
+                <td>52.3</td>
+                <td><strong>94.9</strong></td>
+                <td><ins>66.7</ins></td>
+                <td><strong>78.6</strong></td>
+                <td><strong>89.6</strong></td>
+                <td><ins>78.9</ins></td>
+              </tr>
+              <tr>
+                <td>GPT-4o</td>
+                <td>Closed</td>
+                <td>61.2</td>
+                <td>70.3</td>
+                <td>57.7</td>
+                <td>73.6</td>
+                <td>42.9</td>
+                <td>38.1</td>
+                <td>48.4</td>
+                <td>56.0</td>
+              </tr>
+              <tr>
+                <td>Kimi-K2</td>
+                <td>1T</td>
+                <td>77.9</td>
+                <td>93.4</td>
+                <td>55.9</td>
+                <td>84.3</td>
+                <td>61.1</td>
+                <td>59.5</td>
+                <td>81.9</td>
+                <td>73.4</td>
+              </tr>
+              <tr>
+                <td>DeepSeek-R1</td>
+                <td>671B</td>
+                <td>77.5</td>
+                <td>90.3</td>
+                <td><ins>59.5</ins></td>
+                <td>87.6</td>
+                <td><ins>66.7</ins></td>
+                <td>59.5</td>
+                <td>83.9</td>
+                <td>75.0</td>
+              </tr>
+              <tr>
+                <td>DeepSeek-V3</td>
+                <td>671B</td>
+                <td><ins>79.8</ins></td>
+                <td><ins>95.2</ins></td>
+                <td>53.2</td>
+                <td>92.1</td>
+                <td>55.6</td>
+                <td>66.7</td>
+                <td><ins>85.1</ins></td>
+                <td>75.4</td>
+              </tr>
+              <tr>
+                <td>Qwen2.5-72B-Inst</td>
+                <td>72B</td>
+                <td>78.9</td>
+                <td><strong>95.8</strong></td>
+                <td>44.1</td>
+                <td>88.2</td>
+                <td>50.0</td>
+                <td>57.1</td>
+                <td>81.1</td>
+                <td>70.7</td>
+              </tr>
+              <tr>
+                <td>Qwen3-32B</td>
+                <td>32B</td>
+                <td>77.5</td>
+                <td>92.3</td>
+                <td>46.9</td>
+                <td><ins>93.8</ins></td>
+                <td>50.0</td>
+                <td>61.9</td>
+                <td><ins>85.1</ins></td>
+                <td>72.5</td>
+              </tr>
+              <tr>
+                <td>Qwen3-8B</td>
+                <td>8B</td>
+                <td>63.8</td>
+                <td>73.6</td>
+                <td>45.0</td>
+                <td>58.4</td>
+                <td>27.8</td>
+                <td>52.4</td>
+                <td>61.0</td>
+                <td>54.6</td>
+              </tr>
+              <tr><td colspan="10"><strong>Fine-tuned LLMs</strong></td></tr>
+              <tr>
+                <td>ORLM</td>
+                <td>8B</td>
+                <td>73.8</td>
+                <td><ins>90.4</ins></td>
+                <td>59.5</td>
+                <td>76.4</td>
+                <td><ins>50.0</ins></td>
+                <td>42.9</td>
+                <td>61.8</td>
+                <td>65.0</td>
+              </tr>
+              <tr>
+                <td>LLMOPT</td>
+                <td>14B</td>
+                <td>75.1</td>
+                <td>83.5</td>
+                <td><ins>67.6</ins></td>
+                <td><ins>86.0</ins></td>
+                <td>22.2</td>
+                <td><ins>52.4</ins></td>
+                <td><ins>73.2</ins></td>
+                <td><ins>65.7</ins></td>
+              </tr>
+              <tr>
+                <td>OptMATH (origin)</td>
+                <td>32B</td>
+                <td><ins>95.9*</ins></td>
+                <td>89.9*</td>
+                <td>54.1*</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>StepORLM</strong></td>
+                <td><strong>8B</strong></td>
+                <td><strong>97.7</strong></td>
+                <td><strong>97.2</strong></td>
+                <td><strong>79.3</strong></td>
+                <td><strong>97.8</strong></td>
+                <td><strong>55.6</strong></td>
+                <td><strong>59.5</strong></td>
+                <td><strong>82.6</strong></td>
+                <td><strong>81.4</strong></td>
+              </tr>
+              <tr><td colspan="10"><strong>Agentic Methods</strong></td></tr>
+              <tr>
+                <td>OptiMUS-v0.3</td>
+                <td>Closed</td>
+                <td><ins>76.2</ins></td>
+                <td>78.0</td>
+                <td>46.8</td>
+                <td><ins>88.8</ins></td>
+                <td>46.8</td>
+                <td><ins>45.2</ins></td>
+                <td><ins>87.6</ins></td>
+                <td><ins>67.1</ins></td>
+              </tr>
+              <tr>
+                <td>CoT</td>
+                <td>Closed</td>
+                <td>62.2</td>
+                <td>49.5</td>
+                <td>42.3</td>
+                <td>74.7</td>
+                <td>39.2</td>
+                <td>40.5</td>
+                <td>43.6</td>
+                <td>50.3</td>
+              </tr>
+              <tr>
+                <td>CoE</td>
+                <td>Closed</td>
+                <td>66.7</td>
+                <td><ins>94.4</ins></td>
+                <td><ins>50.6</ins></td>
+                <td>87.4</td>
+                <td><ins>57.1</ins></td>
+                <td>31.2</td>
+                <td>71.2</td>
+                <td>65.5</td>
+              </tr>
+              <tr>
+                <td>CAFA</td>
+                <td>Closed</td>
+                <td>68.1</td>
+                <td>71.2</td>
+                <td>44.5</td>
+                <td>50.0</td>
+                <td>46.4</td>
+                <td>41.1</td>
+                <td>40.1</td>
+                <td>51.6</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>StepORLM + GenPRM</strong></td>
+                <td><strong>8B+8B</strong></td>
+                <td><strong>97.2</strong></td>
+                <td><strong>97.8</strong></td>
+                <td><strong>87.4</strong></td>
+                <td><strong>98.9</strong></td>
+                <td><strong>61.1</strong></td>
+                <td><strong>61.9</strong></td>
+                <td><strong>94.6</strong></td>
+                <td><strong>85.6</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <span><strong>Notes:</strong> Scores from original publications are marked with (*). Abbreviations: CompOR = ComplexOR, IndOR = IndustryOR.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scaling-section" id="scaling">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Inference Scaling with GenPRM</h2>
+          <p class="section-subtitle">Best-of-4 sampling with GenPRM verification yields the strongest average accuracy.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table is-striped is-fullwidth result-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>NL4OPT</th>
+                <th>MAMO<br>EasyLP</th>
+                <th>MAMO<br>ComplexLP</th>
+                <th>NLP4LP</th>
+                <th>CompOR</th>
+                <th>IndOR</th>
+                <th>ReSocratic</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="9"><strong>StepORLM as Policy Model</strong></td></tr>
+              <tr>
+                <td>StepORLM</td>
+                <td><ins>97.7</ins></td>
+                <td>97.2</td>
+                <td>79.3</td>
+                <td><ins>97.8</ins></td>
+                <td><ins>55.6</ins></td>
+                <td>59.5</td>
+                <td>82.6</td>
+                <td>81.4</td>
+              </tr>
+              <tr>
+                <td>+ Major Vote</td>
+                <td>97.2</td>
+                <td>97.6</td>
+                <td>81.1</td>
+                <td>96.6</td>
+                <td><strong>61.1</strong></td>
+                <td><ins>61.9</ins></td>
+                <td>89.3</td>
+                <td>83.5</td>
+              </tr>
+              <tr>
+                <td>+ Solver Exec</td>
+                <td><ins>97.7</ins></td>
+                <td><strong>98.4</strong></td>
+                <td>81.1</td>
+                <td>96.1</td>
+                <td><strong>61.1</strong></td>
+                <td><strong>66.7</strong></td>
+                <td>90.3</td>
+                <td><ins>84.5</ins></td>
+              </tr>
+              <tr>
+                <td>+ Discriminative PRM</td>
+                <td>97.2</td>
+                <td>97.2</td>
+                <td>81.1</td>
+                <td>97.2</td>
+                <td>55.6</td>
+                <td>59.5</td>
+                <td>87.8</td>
+                <td>82.2</td>
+              </tr>
+              <tr>
+                <td>+ GenPRM (initial)</td>
+                <td><strong>97.8</strong></td>
+                <td>97.6</td>
+                <td><ins>82.8</ins></td>
+                <td>97.2</td>
+                <td><ins>55.6</ins></td>
+                <td>58.5</td>
+                <td><ins>93.1</ins></td>
+                <td>83.2</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>+ GenPRM (final)</strong></td>
+                <td><strong>97.2</strong></td>
+                <td><ins>97.8</ins></td>
+                <td><strong>87.4</strong></td>
+                <td><strong>98.9</strong></td>
+                <td><strong>61.1</strong></td>
+                <td><ins>61.9</ins></td>
+                <td><strong>94.6</strong></td>
+                <td><strong>85.6</strong></td>
+              </tr>
+              <tr><td colspan="9"><strong>ORLM as Policy Model</strong></td></tr>
+              <tr>
+                <td>ORLM</td>
+                <td>73.8</td>
+                <td>90.4</td>
+                <td>59.5</td>
+                <td>76.4</td>
+                <td><strong>50.0</strong></td>
+                <td>42.9</td>
+                <td>61.8</td>
+                <td>65.0</td>
+              </tr>
+              <tr>
+                <td>+ Major Vote</td>
+                <td>78.7</td>
+                <td>88.4</td>
+                <td>50.5</td>
+                <td>78.7</td>
+                <td><ins>44.4</ins></td>
+                <td>47.6</td>
+                <td>73.0</td>
+                <td>65.9</td>
+              </tr>
+              <tr>
+                <td>+ Solver Exec</td>
+                <td>82.2</td>
+                <td>88.6</td>
+                <td><ins>63.1</ins></td>
+                <td>79.8</td>
+                <td><ins>44.4</ins></td>
+                <td>52.4</td>
+                <td><ins>78.9</ins></td>
+                <td>69.9</td>
+              </tr>
+              <tr>
+                <td>+ Discriminative PRM</td>
+                <td>75.1</td>
+                <td><strong>91.7</strong></td>
+                <td><ins>63.1</ins></td>
+                <td>82.0</td>
+                <td><strong>50.0</strong></td>
+                <td><ins>54.8</ins></td>
+                <td>74.7</td>
+                <td><ins>70.2</ins></td>
+              </tr>
+              <tr>
+                <td>+ GenPRM (initial)</td>
+                <td><ins>87.3</ins></td>
+                <td>90.6</td>
+                <td>55.0</td>
+                <td><ins>90.4</ins></td>
+                <td><ins>44.4</ins></td>
+                <td>47.6</td>
+                <td>65.5</td>
+                <td>68.7</td>
+              </tr>
+              <tr>
+                <td><strong>+ GenPRM (final)</strong></td>
+                <td><strong>91.5</strong></td>
+                <td><ins>91.0</ins></td>
+                <td><strong>64.9</strong></td>
+                <td><strong>91.0</strong></td>
+                <td><strong>50.0</strong></td>
+                <td><strong>57.1</strong></td>
+                <td><strong>79.4</strong></td>
+                <td><strong>75.0</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section evolve-section" id="evolution">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Self-Evolving Progress</h2>
+          <p class="section-subtitle">Warm-up SFT lifts the base model, and iterative evolution keeps adding gains.</p>
+        </div>
+        <div class="figure-grid">
+          <div class="figure-card">
+            <img src="static/images/Iter_compare.png" alt="Iterative performance improvements">
+            <p>Performance gains across self-evolving iterations.</p>
+          </div>
+          <div class="figure-card">
+            <img src="static/images/data_synthesis_framework.png" alt="Data synthesis pipeline">
+            <p>Data synthesis pipeline that powers the warm-up stage.</p>
+          </div>
+        </div>
+        <div class="content-block">
+          <p>
+            Key observations: warm-up SFT yields the largest initial boost; co-evolution provides steady improvements; and the hardest
+            benchmarks show non-monotonic trends due to small test sets and error type shifts from structural modeling to code-level fixes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">BibTeX</h2>
+        </div>
+        <div class="bibtex-header">
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@misc{zhou2025steporlmselfevolvingframeworkgenerative,
+      title={StepORLM: A Self-Evolving Framework With Generative Process Supervision For Operations Research Language Models}, 
+      author={Chenyu Zhou and Tianyi Xu and Jianghao Lin and Dongdong Ge},
+      year={2025},
+      eprint={2509.22558},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2509.22558}, 
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              © 2026 StepORLM Team. All rights reserved.
+            </p>
+            <p>
+              Built with <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> | 
+              View on <a href="https://github.com/0xzhouchenyu/StepORLM" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

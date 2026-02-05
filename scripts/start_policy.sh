@@ -1,14 +1,17 @@
 #!/bin/bash
-cd /home/datagen/steporlm/prm
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${STEPORLM_PRM_DIR:-$ROOT_DIR}"
 set -e
 
 # Configuration
-MODEL_PATH="/data0/model/ORLM-LLaMA-3-8B"
+MODEL_PATH="${MODEL_PATH:-/path/to/ORLM-LLaMA-3-8B}"
 API_PORT=8000
 GPU_DEVICE="0,1,2,3"
 
 export VLLM_USE_MULTIPROCESSING_SPAWN=1
-export PYTHONPATH=/home/datagen/anaconda3/envs/vllm_clean_env/lib/python3.11/site-packages:$PYTHONPATH
+if [ -n "${VLLM_PYTHONPATH:-}" ]; then
+  export PYTHONPATH="${VLLM_PYTHONPATH}:$PYTHONPATH"
+fi
 
 # Cleanup function
 API_SERVER_PID=0

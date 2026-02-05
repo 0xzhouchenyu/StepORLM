@@ -4,8 +4,8 @@
 
 ### 🤗 Model Links
 
-[![StepORLM](https://img.shields.io/badge/StepORLM-%F0%9F%A4%97%20HuggingFace-blue)](https://huggingface.co/Anon-2026/StepORLM)
-[![StepORLM-GenPRM](https://img.shields.io/badge/StepORLM--GenPRM-%F0%9F%A4%97%20HuggingFace-green)](https://huggingface.co/Anon-2026/StepORLM-GenPRM)
+[![StepORLM](https://img.shields.io/badge/StepORLM-%F0%9F%A4%97%20HuggingFace-blue)](https://huggingface.co/Chenyu-Zhou/StepORLM-Qwen3-8B/)
+[![StepORLM-GenPRM](https://img.shields.io/badge/StepORLM--GenPRM-%F0%9F%A4%97%20HuggingFace-green)](https://huggingface.co/Chenyu-Zhou/StepORLM-GenPRM-Qwen3-8B/)
 
 </div>
 

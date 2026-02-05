@@ -113,7 +113,9 @@ IMPORTANT:
 
 
 class APIClientManager:
-    def __init__(self, policy_base_url, prm_base_url, api_key="sk-xxx"):
+    def __init__(self, policy_base_url, prm_base_url, api_key=None):
+        if api_key is None:
+            api_key = os.environ.get("OPENAI_API_KEY", "")
         self.policy_client = OpenAI(
             api_key=api_key,
             base_url=policy_base_url
@@ -684,11 +686,13 @@ def parse_args():
                         help="Base URL for policy model API")
     parser.add_argument("--prm_base_url", type=str, default="http://localhost:8001/v1", 
                         help="Base URL for PRM model API")
-    parser.add_argument("--policy_model", type=str, default="Qwen3-8B-steporlm-sft-0917-2", 
+    parser.add_argument("--policy_model", type=str, default="StepORLM-Qwen3-8B",
                         help="Policy model name")
-    parser.add_argument("--prm_model", type=str, default="Qwen3-8B-steporlm-prm-0923", 
+    parser.add_argument("--prm_model", type=str, default="StepORLM-GenPRM-Qwen3-8B",
                         help="PRM model name")
-    parser.add_argument("--api_key", type=str, default="sk-xxx", help="API key")
+    parser.add_argument("--model_root", type=str, default=os.environ.get("MODEL_ROOT", ""),
+                        help="Optional root dir for local model paths")
+    parser.add_argument("--api_key", type=str, default=None, help="API key (or set OPENAI_API_KEY)")
     parser.add_argument("--max_tokens", type=int, default=8192, help="Maximum number of tokens to generate")
     parser.add_argument("--max_workers", type=int, default=16, help="Number of workers for parallel generation")
 
@@ -700,6 +704,9 @@ def parse_args():
 
 if __name__ == "__main__":
     args = parse_args()
-    args.policy_model = "/data0/model/" + args.policy_model
-    args.prm_model = "/data0/model/" + args.prm_model
+    if args.model_root:
+        if not os.path.isabs(args.policy_model):
+            args.policy_model = os.path.join(args.model_root, args.policy_model)
+        if not os.path.isabs(args.prm_model):
+            args.prm_model = os.path.join(args.model_root, args.prm_model)
     main(args)

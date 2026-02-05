@@ -129,8 +129,9 @@ def get_sampling_params(args):
 
 
 def generate_with_openai(system_prompt: str, user_prompt: str, ex_id, args):
+    api_key = args.openai_api_key or os.environ.get("OPENAI_API_KEY", "")
     client = OpenAI(
-        api_key=args.openai_api_key,
+        api_key=api_key,
         base_url=args.openai_base_url
     )
 
@@ -303,7 +304,7 @@ def parse_args():
 
     # OpenAI
     parser.add_argument("--use_openai_api", action="store_true", help="Use OpenAI API instead of local model")
-    parser.add_argument("--openai_api_key", type=str, default="sk-xxx", help="OpenAI API key")
+    parser.add_argument("--openai_api_key", type=str, default=None, help="OpenAI API key (or set OPENAI_API_KEY)")
     parser.add_argument("--openai_base_url", type=str, default="https://api.openai.com/v1", help="OpenAI API base URL")
     parser.add_argument("--openai_model", type=str, default="gpt-4o-mini", help="OpenAI model to use")
     parser.add_argument("--max_workers", type=int, default=16, help="Number of workers for parallel generation")
